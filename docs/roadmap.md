@@ -87,6 +87,17 @@
 - [ ] Post-deploy smoke test: all routes, mailto links, Instagram link, copy button, mobile menu, OG preview, sitemap/robots
 - [ ] Confirm `/icon.svg` replaced with official mark and `siteConfig.logo` set
 
+## Redesign — STEM Racing-inspired black / yellow / red (2026-12-25) ✅
+
+- [x] Researched the official `stemracing.com` design language: dark canvas, heavy italic display headings (Magistral → Titillium Web 900 italic), technical body font (Macho Modular → Barlow), compact ~6px button radius, full-bleed colour bands, slashes/checker motifs
+- [x] Palette locked to **black / yellow / red**: `ink`, `panel`, `panel-2`, `line`, `muted`, `yellow`, `red`, `red-deep`, `red-bright`; every required pair contrast-checked (`docs/design-system.md` §2.3)
+- [x] Typography switched to Titillium Web (display, italic uppercase) + Barlow (body); typography scale and button/badge/card shapes rebuilt
+- [x] Restyled all UI, layout, card and section components (buttons, badges, section headings, page headers, navbar, footer, ticker, cards, hero, race-car SVG)
+- [x] Restyled all seven pages + 404: dark default canvas, yellow ticker band, red "Inside the car" band, yellow journey/rulebook/packages bands, racing-grid CTA panels
+- [x] New generated OG image, favicon placeholder and `themeColor` in the new palette
+- [x] Docs synced: `design-system.md`, `brief.md`, `content.md`, `AGENTS.md`, `roadmap.md`, `README.md`
+- [x] `npm run lint`, `npm run typecheck`, `npm run build` passing after the redesign
+
 ## Backlog / ideas (not committed)
 
 - Sponsor pack PDF download on `/sponsors`
@@ -112,6 +123,8 @@
 | 2026-12-25 | `typecheck` = `next typegen && tsc --noEmit` so route types exist on a fresh checkout/CI | CI verification |
 | 2026-12-25 | `cacheComponents` enabled by scaffold → avoid runtime clock in server components (static © 2026, fixed sitemap date) | Build fix |
 | 2026-12-25 | Full site built in 5 commits (docs → design system/shell → home → team/car → journey/sponsors/contact → SEO/QA) | Implementation |
+| 2026-12-25 | **Redesign:** adopted the official STEM Racing design language adapted to black / yellow / red (team request); Titillium Web italic display + Barlow body; cream/sticker theme retired | Team request + stemracing.com research |
+| 2026-12-25 | Confirmed `next dev` agent-rules block in `AGENTS.md` is committed with the redesign | Tooling |
 
 ## Post-build QA snapshot (2026-12-25)
 
@@ -120,5 +133,6 @@ Verified locally on a clean build:
 - `npm run lint` ✅
 - `npm run typecheck` ✅ (`next typegen` + `tsc --noEmit`)
 - `npm run build` ✅ — static routes: `/`, `/team`, `/car`, `/journey`, `/sponsors`, `/contact`, `/icon.svg`, `/opengraph-image`, `/robots.txt`, `/sitemap.xml`, `/_not-found`; fonts fetched and bundled; no extra client-side runtime libraries.
-- Accessibility built in: landmarks, skip link, one `<h1>` per page, `aria-current` active nav, mobile menu with `aria-expanded` / `aria-controls` / `Esc` + focus return, labelled icon/controls, AA contrast pairs, `prefers-reduced-motion` rules.
+- Accessibility built in (redesign): landmarks, skip link, one `<h1>` per page, `aria-current` active nav, mobile menu with `aria-expanded` / `aria-controls` / `Esc` + focus return, labelled controls, AA contrast pairs on the black/yellow/red palette, `prefers-reduced-motion` rules.
+- Redesign QA (2026-12-25): `lint` ✅, `typecheck` ✅, `build` ✅ (all 12 routes static, including `/opengraph-image`); old palette classes/fonts removed from `src/` (`cream`, `sun`, `sky`, `lime`, `grape`, `brand-*`, `shadow-sticker`, Bricolage/DM Sans).
 - Pending manual checks on the deployed URL: real-device/zoom check, Lighthouse mobile score, OG card preview in social debuggers.

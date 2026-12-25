@@ -30,7 +30,7 @@ export function CopyEmailButton({ className }: { className?: string }) {
       type="button"
       onClick={handleCopy}
       className={cn(
-        "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-ink bg-paper px-5 py-2.5 text-sm font-bold text-ink shadow-sticker-sm transition-[transform,box-shadow,background-color] duration-150 hover:-translate-y-0.5 hover:bg-cream hover:shadow-sticker active:translate-x-0.5 active:translate-y-0.5 active:shadow-none",
+        "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border-2 border-ink bg-ink px-5 py-2.5 font-display text-sm font-black italic uppercase leading-none tracking-wide text-white transition-[transform,background-color,color,border-color] duration-150 ease-out hover:-translate-y-0.5 hover:bg-white hover:text-ink active:translate-y-0",
         className,
       )}
     >

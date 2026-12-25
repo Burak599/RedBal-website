@@ -1,4 +1,4 @@
-export type MemberAccent = "sun" | "sky" | "lime" | "grape" | "brand" | "paper";
+export type MemberAccent = "yellow" | "red" | "white" | "panel";
 
 export type TeamMember = {
   id: string;
@@ -22,7 +22,7 @@ export const teamMembers: TeamMember[] = [
     number: "01",
     name: "Team member 01",
     role: "Role to be announced",
-    accent: "sun",
+    accent: "yellow",
     isPlaceholder: true,
   },
   {
@@ -30,7 +30,7 @@ export const teamMembers: TeamMember[] = [
     number: "02",
     name: "Team member 02",
     role: "Role to be announced",
-    accent: "sky",
+    accent: "red",
     isPlaceholder: true,
   },
   {
@@ -38,7 +38,7 @@ export const teamMembers: TeamMember[] = [
     number: "03",
     name: "Team member 03",
     role: "Role to be announced",
-    accent: "lime",
+    accent: "white",
     isPlaceholder: true,
   },
   {
@@ -46,7 +46,7 @@ export const teamMembers: TeamMember[] = [
     number: "04",
     name: "Team member 04",
     role: "Role to be announced",
-    accent: "grape",
+    accent: "panel",
     isPlaceholder: true,
   },
   {
@@ -54,7 +54,7 @@ export const teamMembers: TeamMember[] = [
     number: "05",
     name: "Team member 05",
     role: "Role to be announced",
-    accent: "brand",
+    accent: "yellow",
     isPlaceholder: true,
   },
   {
@@ -62,7 +62,7 @@ export const teamMembers: TeamMember[] = [
     number: "06",
     name: "Team member 06",
     role: "Role to be announced",
-    accent: "paper",
+    accent: "red",
     isPlaceholder: true,
   },
 ];

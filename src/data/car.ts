@@ -1,4 +1,4 @@
-export type ProcessAccent = "sun" | "sky" | "lime" | "grape" | "brand";
+export type ProcessAccent = "yellow" | "red" | "white";
 
 export type CarProcessStep = {
   number: string;
@@ -17,7 +17,7 @@ export const carProcessSteps: CarProcessStep[] = [
     number: "01",
     kicker: "Design",
     title: "CAD design",
-    accent: "sun",
+    accent: "yellow",
     description:
       "Every part starts as an idea. In the Professional class, teams have near-total design freedom and shape every component — body, wings and wheels — using CAD software such as Autodesk Fusion.",
   },
@@ -25,7 +25,7 @@ export const carProcessSteps: CarProcessStep[] = [
     number: "02",
     kicker: "Analyse",
     title: "CFD testing",
-    accent: "sky",
+    accent: "red",
     description:
       "Before anything is made, ideas are tested in a virtual wind tunnel. Computational fluid dynamics (CFD) tools such as Ansys help the team see how air moves over the car and refine its shape.",
   },
@@ -33,7 +33,7 @@ export const carProcessSteps: CarProcessStep[] = [
     number: "03",
     kicker: "Manufacture",
     title: "CNC machining",
-    accent: "lime",
+    accent: "white",
     description:
       "The car body is machined on a CNC machine from the official STEM Racing model block, while the other components are developed by the team under the competition's technical rules.",
   },
@@ -41,7 +41,7 @@ export const carProcessSteps: CarProcessStep[] = [
     number: "04",
     kicker: "Test",
     title: "Track testing",
-    accent: "grape",
+    accent: "yellow",
     description:
       "Build, run, measure, adjust. Teams test their car on the track and compare real-world performance with what the design predicted.",
   },
@@ -49,7 +49,7 @@ export const carProcessSteps: CarProcessStep[] = [
     number: "05",
     kicker: "Race",
     title: "Race day",
-    accent: "brand",
+    accent: "red",
     description:
       "Cars pass technical inspection before they hit the track, where races last little more than a second and are often decided by milliseconds.",
   },

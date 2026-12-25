@@ -1,20 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
+import { Barlow, Titillium_Web } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { siteConfig } from "@/data/site";
 import { getSiteUrl } from "@/lib/site-url";
 
-const displayFont = Bricolage_Grotesque({
+const displayFont = Titillium_Web({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-bricolage",
+  weight: ["700", "900"],
+  style: ["normal", "italic"],
+  variable: "--font-titillium",
   display: "swap",
 });
 
-const bodyFont = DM_Sans({
+const bodyFont = Barlow({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-dm-sans",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-barlow",
   display: "swap",
 });
 
@@ -56,7 +59,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#e5232e",
+  themeColor: "#070708",
 };
 
 export default function RootLayout({
@@ -64,10 +67,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${displayFont.variable} ${bodyFont.variable}`}>
-      <body className="flex min-h-screen flex-col bg-cream font-sans text-ink antialiased">
+      <body className="flex min-h-screen flex-col bg-ink font-sans text-white antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:border-2 focus:border-ink focus:bg-sun focus:px-5 focus:py-3 focus:font-bold focus:text-ink focus:shadow-sticker"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:border-2 focus:border-ink focus:bg-yellow focus:px-5 focus:py-3 focus:font-display focus:font-black focus:italic focus:uppercase focus:text-ink"
         >
           Skip to content
         </a>

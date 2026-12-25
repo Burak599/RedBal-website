@@ -21,7 +21,6 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        tone="sky"
         eyebrow="Contact"
         title="Get in touch with RedBal."
         lead="Questions about the team, the car or sponsorship? Email us or send a message on Instagram — we would be happy to hear from you."
@@ -34,33 +33,33 @@ export default function ContactPage() {
         }
       />
 
-      <section className="py-16 sm:py-20 lg:py-24">
+      <section className="bg-ink py-16 sm:py-20 lg:py-24">
         <Container className="grid gap-5 lg:grid-cols-3">
-          {/* Email */}
-          <article className="flex h-full flex-col rounded-3xl border-2 border-ink bg-sun p-6 text-ink shadow-sticker sm:p-7">
+          {/* Email — yellow card */}
+          <article className="surface-light flex h-full flex-col rounded-xl border-2 border-yellow bg-yellow p-6 text-ink sm:p-7">
             <p className="text-eyebrow">Email</p>
-            <h2 className="font-display text-[clamp(1.25rem,1.8vw,1.6rem)] font-extrabold leading-tight tracking-tight [overflow-wrap:anywhere]">
+            <h2 className="mt-2 font-display text-[clamp(1.25rem,1.8vw,1.6rem)] font-black italic uppercase leading-tight tracking-tight [overflow-wrap:anywhere]">
               {siteConfig.email}
             </h2>
-            <p className="mt-3 flex-1 leading-relaxed">
+            <p className="mt-3 flex-1 leading-relaxed text-ink/80">
               For sponsorship, media or general questions. This is the best way
               to reach the team.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button href={mail} variant="primary">
+              <Button href={mail} variant="dark">
                 Send an email
               </Button>
               <CopyEmailButton />
             </div>
           </article>
 
-          {/* Instagram */}
-          <article className="flex h-full flex-col rounded-3xl border-2 border-ink bg-grape p-6 text-white shadow-sticker sm:p-7">
-            <p className="text-eyebrow">Instagram</p>
-            <h2 className="font-display text-[clamp(1.25rem,1.8vw,1.6rem)] font-extrabold leading-tight tracking-tight">
+          {/* Instagram — red card */}
+          <article className="flex h-full flex-col rounded-xl border-2 border-red bg-red p-6 text-white sm:p-7">
+            <p className="text-eyebrow text-white">Instagram</p>
+            <h2 className="mt-2 font-display text-[clamp(1.25rem,1.8vw,1.6rem)] font-black italic uppercase leading-tight tracking-tight">
               {siteConfig.instagramHandle}
             </h2>
-            <p className="mt-3 flex-1 leading-relaxed">
+            <p className="mt-3 flex-1 leading-relaxed text-white">
               Follow the build, team updates and race-day moments — or send us
               a direct message.
             </p>
@@ -68,20 +67,20 @@ export default function ContactPage() {
               <Button
                 href={siteConfig.instagramUrl}
                 external
-                variant="secondary"
+                variant="primary"
               >
                 Open Instagram
               </Button>
             </div>
           </article>
 
-          {/* School */}
-          <article className="flex h-full flex-col rounded-3xl border-2 border-ink bg-paper p-6 shadow-sticker sm:p-7">
-            <p className="text-eyebrow text-brand-strong">Find us</p>
-            <h2 className="font-display text-[clamp(1.25rem,1.8vw,1.6rem)] font-extrabold leading-tight tracking-tight">
+          {/* School — dark panel */}
+          <article className="flex h-full flex-col rounded-xl border border-line bg-panel p-6 sm:p-7">
+            <p className="text-eyebrow text-yellow">Find us</p>
+            <h2 className="mt-2 font-display text-[clamp(1.25rem,1.8vw,1.6rem)] font-black italic uppercase leading-tight tracking-tight text-white">
               {siteConfig.school}
             </h2>
-            <p className="mt-1 text-lg font-bold text-muted">
+            <p className="mt-1 font-display text-lg font-bold italic uppercase text-yellow">
               {siteConfig.location}
             </p>
             <p className="mt-3 flex-1 leading-relaxed text-muted">
@@ -89,7 +88,7 @@ export default function ContactPage() {
               the {siteConfig.className} class of {siteConfig.competition}.
             </p>
             <div className="mt-6">
-              <Button href="/team" variant="secondary">
+              <Button href="/team" variant="outline">
                 Meet the team
               </Button>
             </div>
@@ -98,36 +97,39 @@ export default function ContactPage() {
       </section>
 
       {/* Sponsorship band */}
-      <section className="border-t-2 border-ink bg-paper py-16 sm:py-20">
+      <section className="border-t border-line bg-ink py-16 sm:py-20">
         <Container>
-          <div className="relative overflow-hidden rounded-[2rem] border-2 border-ink bg-grape p-8 text-white shadow-sticker-lg sm:p-10">
-            <div aria-hidden="true" className="speed-texture absolute inset-0" />
+          <div className="racing-grid relative overflow-hidden rounded-xl border border-line bg-panel p-8 text-white sm:p-10">
             <div
               aria-hidden="true"
-              className="absolute -bottom-20 -right-16 h-56 w-56 rounded-full border-2 border-ink bg-sun"
+              className="pointer-events-none absolute -bottom-12 -right-10 h-52 w-40 -skew-x-[18deg] bg-red"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-12 right-24 h-52 w-5 -skew-x-[18deg] bg-yellow"
             />
             <div className="relative grid gap-7 lg:grid-cols-[1.4fr_1fr] lg:items-center">
               <div>
-                <p className="text-eyebrow flex items-center gap-2.5 text-white">
+                <p className="text-eyebrow flex items-center gap-2.5 text-yellow">
                   <span
                     aria-hidden="true"
-                    className="inline-block h-1.5 w-6 rounded-full bg-sun"
+                    className="inline-block h-3.5 w-1.5 -skew-x-[18deg] bg-red"
                   />
                   Sponsorship
                 </p>
                 <h2 className="text-h2 mt-4 text-white">
                   Thinking about sponsoring RedBal?
                 </h2>
-                <p className="text-lead mt-3 max-w-xl text-white">
+                <p className="text-lead mt-3 max-w-xl text-muted">
                   Our sponsorship packages are ready — send us an email and we
                   will share the full pack.
                 </p>
               </div>
               <div className="flex flex-col gap-3.5 sm:flex-row lg:flex-col lg:items-stretch">
-                <Button href={packMail} variant="accent" size="lg">
+                <Button href={packMail} variant="primary" size="lg">
                   Request the sponsor pack
                 </Button>
-                <Button href="/sponsors" variant="secondary" size="lg">
+                <Button href="/sponsors" variant="outline" size="lg">
                   Visit the sponsors page
                 </Button>
               </div>

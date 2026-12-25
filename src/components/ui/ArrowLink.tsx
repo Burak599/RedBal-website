@@ -2,19 +2,18 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type ArrowTone = "light" | "ink" | "dark";
+type ArrowTone = "yellow" | "ink";
 
 const tones: Record<ArrowTone, string> = {
-  light:
-    "text-brand-strong decoration-brand/50 hover:text-ink hover:decoration-ink",
-  ink: "text-ink decoration-ink/40 hover:text-brand-strong hover:decoration-brand-strong",
-  dark: "text-sun decoration-sun/60 hover:text-paper hover:decoration-paper",
+  yellow:
+    "text-yellow decoration-yellow/50 hover:text-white hover:decoration-white",
+  ink: "text-ink decoration-ink/40 hover:text-red-deep hover:decoration-red-deep",
 };
 
 export function ArrowLink({
   href,
   children,
-  tone = "light",
+  tone = "yellow",
   className,
 }: {
   href: string;
@@ -23,7 +22,7 @@ export function ArrowLink({
   className?: string;
 }) {
   const classes = cn(
-    "group inline-flex items-center gap-1.5 font-sans text-[0.95rem] font-bold underline decoration-2 underline-offset-4 transition-colors",
+    "group inline-flex items-center gap-1.5 font-display text-[0.95rem] font-bold italic uppercase tracking-wide underline decoration-2 underline-offset-4 transition-colors",
     tones[tone],
     className,
   );

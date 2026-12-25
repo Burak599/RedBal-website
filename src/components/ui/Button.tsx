@@ -2,7 +2,12 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type ButtonVariant = "primary" | "secondary" | "accent" | "ghost";
+type ButtonVariant =
+  | "primary"
+  | "red"
+  | "outline"
+  | "outlineDark"
+  | "dark";
 type ButtonSize = "md" | "lg";
 
 type BaseProps = {
@@ -29,21 +34,26 @@ type NativeButtonProps = BaseProps & {
 export type ButtonProps = LinkProps | NativeButtonProps;
 
 const base =
-  "inline-flex select-none items-center justify-center gap-2 rounded-full border-2 font-sans font-bold leading-none transition-[transform,box-shadow,background-color,color] duration-150 ease-out hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none";
+  "inline-flex select-none items-center justify-center gap-2 rounded-md border-2 px-5 font-display font-black italic uppercase leading-none tracking-wide transition-[transform,background-color,color,border-color] duration-150 ease-out hover:-translate-y-0.5 active:translate-y-0";
 
 const variants: Record<ButtonVariant, string> = {
+  // Yellow on dark/red surfaces
   primary:
-    "border-ink bg-brand text-white shadow-sticker-sm hover:bg-brand-strong hover:shadow-sticker",
-  secondary:
-    "border-ink bg-paper text-ink shadow-sticker-sm hover:bg-sun hover:shadow-sticker",
-  accent:
-    "border-ink bg-sun text-ink shadow-sticker-sm hover:bg-sun-deep hover:shadow-sticker",
-  ghost:
-    "border-transparent bg-transparent text-ink hover:bg-ink hover:text-paper",
+    "border-yellow bg-yellow text-ink hover:border-white hover:bg-white hover:text-ink",
+  // Red on dark/yellow surfaces
+  red: "border-red bg-red text-white hover:border-red-deep hover:bg-red-deep",
+  // White outline on dark/red surfaces
+  outline:
+    "border-white/70 bg-transparent text-white hover:border-white hover:bg-white hover:text-ink",
+  // Ink outline on yellow surfaces
+  outlineDark:
+    "border-ink bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-yellow",
+  // Ink fill on yellow surfaces
+  dark: "border-ink bg-ink text-white hover:border-ink hover:bg-white hover:text-ink",
 };
 
 const sizes: Record<ButtonSize, string> = {
-  md: "min-h-11 px-5 py-2.5 text-[0.95rem]",
+  md: "min-h-11 px-5 py-2.5 text-sm",
   lg: "min-h-12 px-7 py-3.5 text-base sm:text-lg",
 };
 

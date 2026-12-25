@@ -2,13 +2,18 @@ import Image from "next/image";
 import type { TeamMember } from "@/data/team";
 import { cn } from "@/lib/utils";
 
-const tones: Record<TeamMember["accent"], string> = {
-  sun: "bg-sun text-ink",
-  sky: "bg-sky text-ink",
-  lime: "bg-lime text-ink",
-  grape: "bg-grape text-white",
-  brand: "bg-brand text-white",
-  paper: "bg-paper text-ink",
+const avatarTones: Record<TeamMember["accent"], string> = {
+  yellow: "bg-yellow text-ink",
+  red: "bg-red text-white",
+  white: "bg-white text-ink",
+  panel: "bg-panel-2 text-yellow",
+};
+
+const compactTones: Record<TeamMember["accent"], string> = {
+  yellow: "border-yellow bg-yellow text-ink",
+  red: "border-red bg-red text-white",
+  white: "border-white bg-white text-ink",
+  panel: "border-line bg-panel text-yellow hover:border-yellow",
 };
 
 export function TeamMemberCard({
@@ -22,18 +27,23 @@ export function TeamMemberCard({
     return (
       <article
         className={cn(
-          "flex h-full min-h-36 flex-col justify-between rounded-3xl border-2 border-ink p-4 shadow-sticker-sm transition-transform duration-150 hover:-translate-y-1 hover:rotate-[-1deg]",
-          tones[member.accent],
+          "flex h-full min-h-36 flex-col justify-between rounded-xl border-2 p-4 transition-transform duration-150 hover:-translate-y-1",
+          compactTones[member.accent],
         )}
       >
-        <span className="font-display text-4xl font-extrabold leading-none tracking-tight">
+        <span className="font-display text-4xl font-black italic uppercase leading-none tracking-tight">
           {member.number}
         </span>
         <div>
-          <p className="font-display text-base font-extrabold leading-tight">
+          <p className="font-display text-base font-bold italic uppercase leading-tight">
             {member.name}
           </p>
-          <p className="mt-1 text-xs font-semibold leading-snug">
+          <p
+            className={cn(
+              "mt-1 text-xs font-semibold leading-snug",
+              member.accent === "panel" && "text-muted",
+            )}
+          >
             {member.role}
           </p>
         </div>
@@ -42,11 +52,11 @@ export function TeamMemberCard({
   }
 
   return (
-    <article className="flex h-full flex-col rounded-3xl border-2 border-ink bg-paper p-4 shadow-sticker transition-transform duration-150 hover:-translate-y-1">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-panel transition-colors duration-150 hover:border-yellow">
       <div
         className={cn(
-          "speed-texture relative flex aspect-[4/3] items-end overflow-hidden rounded-2xl border-2 border-ink p-4",
-          tones[member.accent],
+          "speed-texture relative flex aspect-[4/3] items-end overflow-hidden border-b border-line p-4",
+          avatarTones[member.accent],
         )}
       >
         {member.image ? (
@@ -60,23 +70,31 @@ export function TeamMemberCard({
         ) : (
           <span
             aria-hidden="true"
-            className="relative font-display text-6xl font-extrabold leading-none tracking-tight sm:text-7xl"
+            className="relative font-display text-6xl font-black italic uppercase leading-none tracking-tight sm:text-7xl"
           >
             {member.number}
           </span>
         )}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-5 top-0 h-full w-8 -skew-x-[18deg] bg-ink/15"
+        />
       </div>
 
-      <div className="pt-4">
-        <p className="text-eyebrow text-brand-strong">Member {member.number}</p>
-        <h3 className="text-h3 mt-1.5">{member.name}</h3>
-        <p className="mt-1 text-sm font-semibold text-muted">{member.role}</p>
+      <div className="p-5">
+        <p className="text-eyebrow text-red-bright">Member {member.number}</p>
+        <h3 className="text-h3 mt-2 text-white">{member.name}</h3>
+        <p className="mt-1.5 text-sm font-semibold text-yellow">
+          {member.role}
+        </p>
         {member.bio ? (
-          <p className="mt-3 text-sm leading-relaxed text-muted">{member.bio}</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted">
+            {member.bio}
+          </p>
         ) : null}
         {member.funFact ? (
           <p className="mt-3 text-sm leading-relaxed">
-            <span className="font-bold text-ink">Off the track:</span>{" "}
+            <span className="font-bold text-white">Off the track:</span>{" "}
             <span className="text-muted">{member.funFact}</span>
           </p>
         ) : null}

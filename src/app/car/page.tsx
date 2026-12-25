@@ -4,7 +4,6 @@ import { RaceCarArt } from "@/components/sections/RaceCarArt";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { CheckerStrip } from "@/components/ui/Decorations";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { carClassFacts, carProcessSteps, carProfile } from "@/data/car";
@@ -21,7 +20,6 @@ export default function CarPage() {
   return (
     <>
       <PageHeader
-        tone="sky"
         eyebrow="The car"
         title="Built for the Professional class."
         lead={`RedBal competes in the ${siteConfig.className} class of ${siteConfig.competition} (formerly ${siteConfig.competitionFormerly}), where teams have near-total design freedom. Here is how a car comes together — from the first CAD sketch to race day.`}
@@ -35,8 +33,8 @@ export default function CarPage() {
       />
 
       {/* Season 2027 car status */}
-      <section className="py-16 sm:py-20 lg:py-24">
-        <Container className="grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-14">
+      <section className="bg-ink py-16 sm:py-20 lg:py-24">
+        <Container className="grid gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-14">
           <div className="reveal">
             <SectionHeading
               eyebrow={`Season ${siteConfig.season}`}
@@ -45,8 +43,8 @@ export default function CarPage() {
             <div className="mt-5 space-y-4 text-muted">
               {carProfile.name ? (
                 <p>
-                  <Badge tone="sun">Car name</Badge>{" "}
-                  <span className="font-display text-lg font-extrabold text-ink">
+                  <Badge tone="yellow">Car name</Badge>{" "}
+                  <span className="font-display text-lg font-black italic uppercase text-white">
                     {carProfile.name}
                   </span>
                 </p>
@@ -68,26 +66,32 @@ export default function CarPage() {
               </p>
             </div>
             <div className="mt-6 flex flex-wrap gap-2.5">
-              <Badge tone="sun">Secondary — Professional</Badge>
-              <Badge tone="paper">Season {siteConfig.season}</Badge>
-              <Badge tone="paper">Compressed-air powered</Badge>
+              <Badge tone="yellow">Secondary — Professional</Badge>
+              <Badge tone="outline">Season {siteConfig.season}</Badge>
+              <Badge tone="outline">Compressed-air powered</Badge>
             </div>
           </div>
 
           <div className="reveal">
-            <div className="relative overflow-hidden rounded-[2rem] border-2 border-ink bg-sun shadow-sticker-lg">
+            <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
               <div
                 aria-hidden="true"
-                className="speed-texture absolute inset-0"
+                className="absolute -bottom-4 -right-3 h-full w-full rounded-xl bg-red sm:-bottom-5 sm:-right-5"
               />
-              <div className="relative flex items-center justify-between gap-3 px-5 pt-5 sm:px-7 sm:pt-6">
-                <Badge tone="ink">Concept illustration</Badge>
-                <Badge tone="paper">{siteConfig.location}</Badge>
+              <div className="relative overflow-hidden rounded-xl border-2 border-ink bg-yellow">
+                <div className="flex items-center justify-between gap-3 px-5 pt-5 sm:px-6">
+                  <span className="rounded-md border-2 border-ink bg-ink px-3 py-1.5 font-display text-xs font-black italic uppercase tracking-wider text-yellow">
+                    Concept illustration
+                  </span>
+                  <span className="rounded-md border-2 border-ink px-3 py-1.5 font-display text-xs font-bold italic uppercase tracking-wider text-ink">
+                    {siteConfig.location}
+                  </span>
+                </div>
+                <RaceCarArt className="mt-1 px-3 sm:px-5" />
+                <div aria-hidden="true" className="checker-strip h-3 border-t-2 border-ink" />
               </div>
-              <RaceCarArt className="relative mt-1 px-3 sm:px-5" />
-              <CheckerStrip />
             </div>
-            <p className="mt-3 text-center text-xs font-semibold text-muted">
+            <p className="mt-6 text-center text-xs font-semibold text-muted">
               Illustration: a generic STEM Racing-style concept car — not the
               final RedBal design.
             </p>
@@ -96,7 +100,7 @@ export default function CarPage() {
       </section>
 
       {/* Process */}
-      <section className="border-y-2 border-ink bg-paper py-16 sm:py-20 lg:py-24">
+      <section className="border-y border-line bg-panel py-16 sm:py-20 lg:py-24">
         <Container>
           <SectionHeading
             eyebrow="The process"
@@ -112,12 +116,12 @@ export default function CarPage() {
         </Container>
       </section>
 
-      {/* Class rules */}
-      <section className="speed-texture border-b-2 border-ink bg-sun py-16 sm:py-20 lg:py-24">
+      {/* Class rules — yellow band */}
+      <section className="speed-texture surface-light border-b-2 border-ink bg-yellow py-16 text-ink sm:py-20 lg:py-24">
         <Container>
           <SectionHeading
             eyebrow="The rulebook"
-            tone="ink"
+            tone="light"
             title="How the Professional class works."
             lead="The most advanced Secondary class in STEM Racing comes with real design freedom — and a full engineering project to match."
           />
@@ -126,10 +130,10 @@ export default function CarPage() {
             {carClassFacts.map((fact) => (
               <div
                 key={fact.label}
-                className="rounded-3xl border-2 border-ink bg-paper p-5 shadow-sticker-sm"
+                className="rounded-xl border border-line bg-ink p-5"
               >
-                <dt className="text-eyebrow text-ink/70">{fact.label}</dt>
-                <dd className="mt-2 font-display text-lg font-extrabold leading-snug text-ink">
+                <dt className="text-eyebrow text-yellow">{fact.label}</dt>
+                <dd className="mt-2 text-lg font-semibold leading-snug text-white">
                   {fact.value}
                 </dd>
               </div>
@@ -139,35 +143,43 @@ export default function CarPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 sm:py-20">
+      <section className="bg-ink py-16 sm:py-20">
         <Container>
-          <div className="flex flex-col gap-7 rounded-[2rem] border-2 border-ink bg-paper p-8 shadow-sticker sm:p-10 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <p className="text-eyebrow flex items-center gap-2.5 text-brand-strong">
-                <span
-                  aria-hidden="true"
-                  className="inline-block h-1.5 w-6 rounded-full bg-brand"
-                />
-                Follow the build
-              </p>
-              <h2 className="text-h2 mt-4">See what we are working on.</h2>
-              <p className="text-lead mt-3 max-w-xl text-muted">
-                Updates from the workshop, the CAD screen and race day go up on
-                Instagram first.
-              </p>
-            </div>
-            <div className="flex shrink-0 flex-col gap-3.5 sm:flex-row lg:flex-col">
-              <Button
-                href={siteConfig.instagramUrl}
-                external
-                variant="primary"
-                size="lg"
-              >
-                Follow {siteConfig.instagramHandle}
-              </Button>
-              <Button href="/team" variant="secondary" size="lg">
-                Meet the team
-              </Button>
+          <div className="racing-grid relative overflow-hidden rounded-xl border border-line bg-panel p-8 text-white sm:p-10">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-12 -right-10 h-52 w-40 -skew-x-[18deg] bg-red"
+            />
+            <div className="relative flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <p className="text-eyebrow flex items-center gap-2.5 text-yellow">
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-3.5 w-1.5 -skew-x-[18deg] bg-red"
+                  />
+                  Follow the build
+                </p>
+                <h2 className="text-h2 mt-4 text-white">
+                  See what we are working on.
+                </h2>
+                <p className="text-lead mt-3 max-w-xl text-muted">
+                  Updates from the workshop, the CAD screen and race day go up
+                  on Instagram first.
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-col gap-3.5 sm:flex-row lg:flex-col">
+                <Button
+                  href={siteConfig.instagramUrl}
+                  external
+                  variant="primary"
+                  size="lg"
+                >
+                  Follow {siteConfig.instagramHandle}
+                </Button>
+                <Button href="/team" variant="outline" size="lg">
+                  Meet the team
+                </Button>
+              </div>
             </div>
           </div>
         </Container>

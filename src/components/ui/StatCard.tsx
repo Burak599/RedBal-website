@@ -1,20 +1,29 @@
 import { cn } from "@/lib/utils";
 
-type StatTone = "sun" | "sky" | "lime" | "brand" | "grape" | "ink";
+type StatTone = "yellow" | "red" | "dark";
 
-const tones: Record<StatTone, string> = {
-  sun: "bg-sun text-ink",
-  sky: "bg-sky text-ink",
-  lime: "bg-lime text-ink",
-  brand: "bg-brand text-white",
-  grape: "bg-grape text-white",
-  ink: "bg-ink text-paper",
+const tones: Record<StatTone, { box: string; value: string; label: string }> = {
+  yellow: {
+    box: "border-yellow bg-yellow",
+    value: "text-ink",
+    label: "text-ink",
+  },
+  red: {
+    box: "border-red bg-red",
+    value: "text-yellow",
+    label: "text-white",
+  },
+  dark: {
+    box: "border-line bg-panel",
+    value: "text-yellow",
+    label: "text-muted",
+  },
 };
 
 export function StatCard({
   value,
   label,
-  tone = "sun",
+  tone = "dark",
   className,
 }: {
   value: string;
@@ -22,18 +31,25 @@ export function StatCard({
   tone?: StatTone;
   className?: string;
 }) {
+  const t = tones[tone];
+
   return (
     <div
       className={cn(
-        "flex h-full flex-col justify-between gap-3 rounded-3xl border-2 border-ink p-5 shadow-sticker sm:p-6",
-        tones[tone],
+        "flex h-full flex-col justify-between gap-3 rounded-xl border-2 p-5 sm:p-6",
+        t.box,
         className,
       )}
     >
-      <span className="font-display text-[clamp(2rem,3.6vw,3.25rem)] font-extrabold leading-[0.95] tracking-tight">
+      <span
+        className={cn(
+          "font-display text-[clamp(2.1rem,3.8vw,3.4rem)] font-black italic uppercase leading-none tracking-tight",
+          t.value,
+        )}
+      >
         {value}
       </span>
-      <span className="text-eyebrow opacity-90">{label}</span>
+      <span className={cn("text-eyebrow", t.label)}>{label}</span>
     </div>
   );
 }

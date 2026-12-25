@@ -11,7 +11,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-3xl border-2 border-ink bg-paper p-6 shadow-sticker sm:p-7",
+        "rounded-xl border border-line bg-panel p-6 sm:p-7",
         className,
       )}
     >

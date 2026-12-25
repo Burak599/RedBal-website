@@ -9,7 +9,7 @@ Read this file before changing anything in the repository.
 - **Site:** Multi-page — Home, Team, The Car, Journey, Sponsors, Contact (contact via `mailto:`).
 - **Site language:** English only. Every shipped UI string, page title and metadata field must be English.
 - **Contact:** `rebalracing@gmail.com` (`mailto:`) · Instagram [@bal_bbmyt](https://www.instagram.com/bal_bbmyt).
-- **Visual direction:** Colorful and lively — _pit-lane energy_ (race red + warm cream + sunny amber, cyan, lime and grape accents, bold display type, sticker shapes, speed stripes, checker strips). No honey/bee motifs: **"Bal" = BAL, the initials of Bornova Anadolu Lisesi.** Details in `docs/design-system.md`; final brand colors wait for the official logo file.
+- **Visual direction:** STEM Racing-inspired motorsport look in **black, yellow and red** — near-black canvas, heavy italic uppercase display type, yellow/red colour bands, racing slashes and checker strips. No honey/bee motifs: **"Bal" = BAL, the initials of Bornova Anadolu Lisesi.** Details in `docs/design-system.md`; final brand colours wait for the official logo file.
 - **Stack:** Next.js 16 (App Router, React 19, Server Components first), TypeScript (strict), Tailwind CSS v4, ESLint. Node.js 20.9+.
 - **Deploy:** Vercel, production branch `main`.
 - **Repo:** https://github.com/Burak599/RedBal-website
@@ -64,7 +64,7 @@ Create folders only when needed; keep the structure consistent once they exist.
 
 - **Components:** Server Components by default. Add `"use client"` only to small leaf components that truly need state, effects or event handlers. Keep `page.tsx` / `layout.tsx` thin and declarative.
 - **TypeScript:** strict mode; no `any`; explicit prop types. Put shared types next to the data they describe.
-- **Styling:** Tailwind CSS v4 utilities only. Design tokens live in `src/app/globals.css` inside `@theme` (e.g. `--color-red-600` → `bg-red-600`). Do **not** scatter raw hex values, arbitrary magic numbers or one-off CSS files in components — extend the tokens instead.
+- **Styling:** Tailwind CSS v4 utilities only. Design tokens live in `src/app/globals.css` inside `@theme` (e.g. `--color-yellow` → `bg-yellow`, `--color-red` → `bg-red`, `--color-panel` → `bg-panel`). Do **not** scatter raw hex values, arbitrary magic numbers or one-off CSS files in components — extend the tokens instead. Use the contrast rules in `docs/design-system.md` §2 (e.g. never plain red for small text on dark — use `red-bright`; ink text on yellow surfaces).
 - **Content:** All team facts come from `docs/content.md`. Keep structured copy (team members, sponsors, timeline, stats, FAQ) in `src/data/*`; a section component should not hard-code facts. Proper nouns: `RedBal`; write `STEM Racing (formerly F1 in Schools)` at the first mention on a page, then `STEM Racing`.
 - **Placeholders:** Unknown fact → central placeholder marked `TODO(content)` (e.g. `Team member — TODO(content)`) and logged in `docs/content.md`. Never invent names, placings, sponsors, statistics, quotes or dates.
 - **Images & assets:** Use only assets provided by the team or created for this project; never hotlink random images. Use `next/image` with meaningful `alt` (`alt=""` when decorative), known dimensions, and `priority` only for the LCP image. Until real photos/logo exist, build on-brand CSS/SVG placeholders — never fake photos of people or fake award graphics.
@@ -111,3 +111,21 @@ Before calling a task finished:
 
 - The team usually writes in Turkish; reply in the language the user uses.
 - All repository artifacts — UI copy, code, comments, commits, docs — are written in English.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

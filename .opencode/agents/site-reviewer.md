@@ -35,7 +35,7 @@ Inspect the changes with `git diff origin/main...HEAD` and `git diff` (or review
 - Responsiveness: layouts that overflow at 360px or break at 768 / 1024 / 1440px, tap targets under 44px, body text that cannot wrap, images without dimensions/sizes.
 - Correctness: broken links or imports, Server/Client Component boundary mistakes, hydration risks, `"use client"` on large trees, unhandled invalid states.
 - Content integrity: invented facts (names, results, sponsors, numbers, dates) not present in `docs/content.md`; non-English shipped copy; misused `STEM Racing` naming.
-- Design system: hardcoded hex values or magic numbers instead of tokens, off-system fonts/shadows/radii, generic template look that ignores the "honeycomb at high speed" direction, more than 2–3 competing motifs in one view.
+- Design system: hardcoded hex values or magic numbers instead of tokens, off-system fonts/shadows/radii, generic template look that ignores the STEM Racing-inspired black / yellow / red direction, misuse of contrast pairs (see `docs/design-system.md` §2.2–2.3), more than 2–3 competing motifs in one view.
 - Performance: unnecessary client JS, unoptimized images (no `next/image`), missing `priority` on the LCP image or `priority` on many images, heavy libraries.
 
 **Minor / Nit**

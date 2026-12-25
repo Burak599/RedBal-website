@@ -15,7 +15,7 @@
 | School | **Bornova Anadolu Lisesi** |
 | Team size | **6 students** |
 | Site language | English |
-| Visual direction | Colorful and lively — see `docs/design-system.md` |
+| Visual direction | Black / yellow / red, STEM Racing-inspired motorsport look — see `docs/design-system.md` |
 | Site structure | **Multi-page:** Home · Team · The Car · Journey · Sponsors · Contact |
 | Contact channel | Email (`mailto:`) |
 | Tech stack | Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 |
@@ -45,7 +45,7 @@ Primary device: **mobile** (most visitors arrive from social links).
 
 ## 4. Tone & voice
 
-- Energetic, confident, curious and friendly — matching the colorful, lively visual direction.
+- Energetic, confident, curious and friendly — matching the dark, high-contrast, motorsport visual direction.
 - Engineering-minded: precise when talking about the car and process; never overclaim.
 - Plain English for a broad audience; technical terms (CAD, CFD, CNC, etc.) explained on first use.
 - Short sentences, active voice, concrete details. No corporate filler, no unverifiable superlatives.
@@ -97,7 +97,7 @@ Any expansion goes through the team first and gets reflected in this brief.
 ## 7. Success criteria
 
 - A visitor understands **who RedBal is**, **what STEM Racing is** and **how to email the team** within 30 seconds of landing.
-- Looks intentional and colorful — not a generic template — on mobile and desktop.
+- Looks intentional and motorsport-inspired (STEM Racing language, black/yellow/red) — not a generic template — on mobile and desktop.
 - All shipped facts trace back to `docs/content.md`; zero placeholder text in production.
 - Lighthouse (mobile) ≥ 90 for Performance, Accessibility, Best Practices and SEO (aspirational target).
 - `npm run lint`, `npm run typecheck`, `npm run build` pass on every merge to `main`; CI green.
@@ -106,7 +106,7 @@ Any expansion goes through the team first and gets reflected in this brief.
 
 - **Content gaps:** member names/roles, contact email, social links, logo file, photos, car details, milestones/results and sponsor information are still pending — tracked in `docs/content.md` §2.
 - **Ready assets:** Instagram link and contact email are confirmed. Logo file, team/car photos, car renders and sponsor logos still need to be placed in `public/assets/` (see the guide there).
-- **Brand assets:** palette in `docs/design-system.md` is a working palette; official logo colors/fonts take priority when the logo arrives. "Bal" in RedBal = **BAL (Bornova Anadolu Lisesi)** — no honey/bee wordplay.
+- **Brand assets:** palette in `docs/design-system.md` is a working black / yellow / red palette; official logo colors/fonts take priority when the logo arrives. "Bal" in RedBal = **BAL (Bornova Anadolu Lisesi)** — no honey/bee wordplay.
 - **Sponsors:** sponsorship packages are ready but details have not been shared yet.
 - **Story:** the English draft in `docs/content.md` §1.1 is live on the site and awaits final team sign-off.
 - **Competition facts:** must be re-checked against `stemracing.com` before launch — rules, classes and event details change per season.

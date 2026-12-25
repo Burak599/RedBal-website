@@ -1,100 +1,63 @@
 import type { ReactNode } from "react";
-import { Badge, type BadgeTone } from "@/components/ui/Badge";
-import { Container } from "@/components/ui/Container";
-import { CheckerStrip, Starburst } from "@/components/ui/Decorations";
 import { siteConfig } from "@/data/site";
-import { cn } from "@/lib/utils";
-
-type HeaderTone = "cream" | "sun" | "sky" | "grape";
-
-const tones: Record<
-  HeaderTone,
-  {
-    section: string;
-    badge: BadgeTone;
-    title: string;
-    lead: string;
-    star: "sun" | "paper" | "lime" | "brand";
-  }
-> = {
-  cream: {
-    section: "bg-cream",
-    badge: "sun",
-    title: "text-ink",
-    lead: "text-muted",
-    star: "sun",
-  },
-  sun: {
-    section: "bg-sun",
-    badge: "ink",
-    title: "text-ink",
-    lead: "text-ink/85",
-    star: "paper",
-  },
-  sky: {
-    section: "bg-sky",
-    badge: "ink",
-    title: "text-ink",
-    lead: "text-ink/85",
-    star: "sun",
-  },
-  grape: {
-    section: "bg-grape",
-    badge: "sun",
-    title: "text-white",
-    lead: "text-white",
-    star: "sun",
-  },
-};
+import { Container } from "./Container";
+import { CheckerStrip } from "./Decorations";
 
 export function PageHeader({
   eyebrow,
   title,
   lead,
-  tone = "cream",
   children,
   sticker,
 }: {
   eyebrow: string;
   title: ReactNode;
   lead?: ReactNode;
-  tone?: HeaderTone;
   children?: ReactNode;
   sticker?: ReactNode;
 }) {
-  const t = tones[tone];
-  const bright = tone === "sun" || tone === "sky" || tone === "grape";
-
   return (
-    <section
-      className={cn(
-        "relative overflow-hidden border-b-2 border-ink",
-        t.section,
-        bright && "speed-texture",
-      )}
-    >
-      <Container className="relative py-14 sm:py-20">
+    <section className="racing-grid relative overflow-hidden border-b border-white/10 bg-ink text-white">
+      {/* Red and yellow speed slashes */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-16 top-0 h-[140%] w-40 -skew-x-[18deg] bg-red sm:right-16 sm:w-52 lg:right-36 lg:w-64"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-14 top-0 hidden h-[140%] w-7 -skew-x-[18deg] bg-yellow sm:block sm:right-64 lg:right-[22rem]"
+      />
+
+      <Container className="relative z-10 py-16 sm:py-20 lg:py-24">
         <div className="relative z-10 max-w-3xl">
-          <Badge tone={t.badge}>{eyebrow}</Badge>
-          <h1 className={cn("text-display-lg mt-5", t.title)}>{title}</h1>
+          <p className="text-eyebrow flex items-center gap-2.5 text-yellow">
+            <span
+              aria-hidden="true"
+              className="inline-block h-3.5 w-1.5 -skew-x-[18deg] bg-red"
+            />
+            {eyebrow}
+          </p>
+          <h1 className="text-display-lg mt-4 text-white">{title}</h1>
           {lead ? (
-            <p className={cn("text-lead mt-5 max-w-2xl", t.lead)}>{lead}</p>
+            <p className="text-lead mt-5 max-w-2xl text-muted">{lead}</p>
           ) : null}
           {children ? <div className="mt-7">{children}</div> : null}
         </div>
 
-        <Starburst
-          tone={t.star}
-          className="absolute -bottom-8 right-0 hidden h-36 w-36 rotate-12 md:block lg:right-6 lg:h-44 lg:w-44"
+        <div
+          aria-hidden="true"
+          className="absolute right-24 top-1/2 hidden -translate-y-1/2 rotate-[-4deg] md:block lg:right-40"
         >
-          {sticker ?? (
-            <>
-              Season
-              <br />
-              {siteConfig.season}
-            </>
-          )}
-        </Starburst>
+          <span className="inline-block rounded-md border-2 border-ink bg-yellow px-5 py-3 text-center font-display text-2xl font-black italic uppercase leading-none tracking-tight text-ink">
+            {sticker ?? (
+              <>
+                Season
+                <br />
+                {siteConfig.season}
+              </>
+            )}
+          </span>
+        </div>
       </Container>
       <CheckerStrip />
     </section>

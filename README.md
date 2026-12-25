@@ -23,12 +23,12 @@ Official website for **RedBal**, the six-student **STEM Racing** (formerly F1 in
 | Framework | [Next.js 16.5](https://nextjs.org/) (App Router, React 19, Server Components first, Cache Components) |
 | Language | TypeScript (strict) |
 | Styling | Tailwind CSS v4 (CSS-first `@theme` tokens in `src/app/globals.css`) |
-| Fonts | Bricolage Grotesque + DM Sans via `next/font/google` (Latin + Latin Extended for Turkish characters) |
+| Fonts | Titillium Web (italic display) + Barlow (body) via `next/font/google` (Latin + Latin Extended for Turkish characters) |
 | Lint | ESLint 10 (`eslint-config-next`) |
 | CI | GitHub Actions — install, lint, typecheck, build |
 | Hosting | [Vercel](https://vercel.com/) (production branch `main`; no env vars required) |
 
-No extra runtime dependencies beyond Next.js and React — motion is CSS-driven (scroll-driven reveal with graceful fallback, ticker, sticker hover/press).
+No extra runtime dependencies beyond Next.js and React — motion is CSS-driven (scroll-driven reveal with graceful fallback, ticker, hover lifts). The visual language follows the official STEM Racing site (dark canvas, heavy italic display type, compact button radius, full-width colour bands) adapted to a **black / yellow / red** palette.
 
 ## Getting started
 
@@ -101,7 +101,7 @@ grep -rniE "honey|honeycomb|bee" src public   # should return nothing (name "Bal
 
 1. Drop the logo in `public/assets/brand/` (SVG preferred) and the square icon source if available.
 2. In `src/data/site.ts`, set `logo: { src: "/assets/brand/logo.svg", width: 240, height: 56, alt: "RedBal logo" }`.
-3. Update the brand tokens at the top of `src/app/globals.css` (`--color-brand*`, accents if needed), re-check contrast with [`docs/design-system.md`](docs/design-system.md) §2.3, and replace `src/app/icon.svg` with the official icon.
+3. Update the brand tokens at the top of `src/app/globals.css` (`--color-yellow`, `--color-red`, `--color-ink` / `--color-panel` if needed), re-check contrast with [`docs/design-system.md`](docs/design-system.md) §2.3, and replace `src/app/icon.svg` with the official icon.
 4. Update the palette table in `docs/design-system.md`.
 
 ## Environment variables
@@ -118,7 +118,7 @@ None are required. Optionally copy `.env.example` → `.env.local` and set `NEXT
 | Document | What's inside |
 | --- | --- |
 | [`docs/brief.md`](docs/brief.md) | Goals, audience, tone, confirmed sitemap, scope, success criteria |
-| [`docs/design-system.md`](docs/design-system.md) | "Pit-lane energy" direction, palette tokens & contrast pairs, typography, motion, a11y |
+| [`docs/design-system.md`](docs/design-system.md) | STEM Racing-inspired black / yellow / red direction, palette tokens & contrast pairs, typography, motion, a11y |
 | [`docs/content.md`](docs/content.md) | Verified team facts, English story draft, everything still needed from the team |
 | [`docs/competition.md`](docs/competition.md) | STEM Racing reference for accurate copy |
 | [`docs/roadmap.md`](docs/roadmap.md) | Phases, checklists, QA snapshot, decision log |

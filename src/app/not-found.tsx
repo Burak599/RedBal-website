@@ -4,15 +4,21 @@ import { CheckerStrip } from "@/components/ui/Decorations";
 
 export default function NotFound() {
   return (
-    <section className="relative overflow-hidden">
+    <section className="racing-grid relative overflow-hidden bg-ink text-white">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-10 h-64 w-64 -rotate-12 rounded-[3rem] bg-sun/60"
+        className="pointer-events-none absolute -right-10 top-0 h-[140%] w-32 -skew-x-[18deg] bg-red sm:right-20 sm:w-40"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-16 top-0 hidden h-[140%] w-5 -skew-x-[18deg] bg-yellow sm:block sm:right-64"
       />
       <Container className="relative flex flex-col items-center py-20 text-center sm:py-28">
-        <p className="text-eyebrow text-brand-strong">Error 404</p>
-        <p className="text-display-xl mt-4 text-brand">404</p>
-        <h1 className="text-h2 mt-4">Looks like we went off track.</h1>
+        <p className="text-eyebrow text-yellow">Error 404</p>
+        <p className="text-display-xl mt-4 text-yellow">404</p>
+        <h1 className="text-h2 mt-4 text-white">
+          Looks like we went off track.
+        </h1>
         <p className="text-lead mt-4 max-w-xl text-muted">
           The page you were looking for is not here. Let&apos;s get you back to
           the pit lane.
@@ -21,7 +27,7 @@ export default function NotFound() {
           <Button href="/" variant="primary" size="lg">
             Back to home
           </Button>
-          <Button href="/contact" variant="secondary" size="lg">
+          <Button href="/contact" variant="outline" size="lg">
             Contact the team
           </Button>
         </div>

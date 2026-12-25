@@ -17,7 +17,7 @@
 | School | **Bornova Anadolu Lisesi** (BAL) |
 | Team size | **6 students** |
 | Site language | **English** (all pages and metadata) |
-| Visual direction | **Colorful and lively** — "pit-lane energy"; final brand colors pending the official logo |
+| Visual direction | **Black / yellow / red**, STEM Racing-inspired motorsport look; final brand colors pending the official logo |
 | Site structure | **Multi-page:** Home, Team, The Car, Journey, Sponsors, Contact |
 | Contact email | **rebalracing@gmail.com** (`mailto:`) |
 | Instagram | **@bal_bbmyt** — https://www.instagram.com/bal_bbmyt |

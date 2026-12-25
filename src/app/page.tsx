@@ -42,11 +42,11 @@ const stemFacts = [
   },
 ];
 
-const stemFactTones = [
-  "bg-sun text-ink",
-  "bg-sky text-ink",
-  "bg-lime text-ink",
-  "bg-grape text-white",
+const stemFactNumbers = [
+  "text-yellow",
+  "text-red-bright",
+  "text-white",
+  "text-yellow",
 ];
 
 export default function HomePage() {
@@ -59,7 +59,7 @@ export default function HomePage() {
       <Ticker items={["Design", "Analyse", "Manufacture", "Test", "Race"]} />
 
       {/* What is STEM Racing? */}
-      <section className="py-16 sm:py-20 lg:py-24">
+      <section className="bg-ink py-16 sm:py-20 lg:py-24">
         <Container className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
           <div className="reveal">
             <SectionHeading
@@ -87,14 +87,14 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="reveal overflow-hidden rounded-3xl border-2 border-ink bg-paper shadow-sticker">
-            <div className="flex items-center justify-between gap-3 border-b-2 border-ink bg-ink px-5 py-4 sm:px-6">
-              <p className="font-display text-lg font-extrabold text-paper">
+          <div className="reveal overflow-hidden rounded-xl border border-line bg-panel">
+            <div className="flex items-center justify-between gap-3 border-b border-line bg-panel-2 px-5 py-4 sm:px-6">
+              <p className="font-display text-lg font-black italic uppercase tracking-tight text-white">
                 STEM Racing at a glance
               </p>
-              <Badge tone="sun">Global</Badge>
+              <Badge tone="yellow">Global</Badge>
             </div>
-            <ul className="divide-y-2 divide-ink/10">
+            <ul className="divide-y divide-line">
               {stemFacts.map((fact, index) => (
                 <li
                   key={fact.title}
@@ -102,14 +102,14 @@ export default function HomePage() {
                 >
                   <span
                     className={cn(
-                      "mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl border-2 border-ink font-display text-sm font-extrabold",
-                      stemFactTones[index],
+                      "font-display text-2xl font-black italic leading-none",
+                      stemFactNumbers[index],
                     )}
                   >
                     {`0${index + 1}`}
                   </span>
                   <div>
-                    <p className="font-bold">{fact.title}</p>
+                    <p className="font-bold text-white">{fact.title}</p>
                     <p className="mt-0.5 text-sm leading-relaxed text-muted">
                       {fact.text}
                     </p>
@@ -122,33 +122,29 @@ export default function HomePage() {
       </section>
 
       {/* Verified facts strip */}
-      <section className="border-y-2 border-ink bg-paper py-10 sm:py-12">
+      <section className="border-y border-line bg-panel py-10 sm:py-12">
         <Container className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <StatCard
             value={String(siteConfig.teamSize)}
             label="Students"
-            tone="sun"
+            tone="yellow"
           />
           <StatCard
             value={String(siteConfig.founded)}
             label="Founded"
-            tone="sky"
+            tone="red"
           />
-          <StatCard
-            value={siteConfig.season}
-            label="Season"
-            tone="lime"
-          />
+          <StatCard value={siteConfig.season} label="Season" tone="dark" />
           <StatCard
             value={siteConfig.schoolInitials}
             label={siteConfig.school}
-            tone="ink"
+            tone="dark"
           />
         </Container>
       </section>
 
       {/* Meet RedBal */}
-      <section className="py-16 sm:py-20 lg:py-24">
+      <section className="bg-ink py-16 sm:py-20 lg:py-24">
         <Container className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-14">
           <div className="reveal">
             <SectionHeading
@@ -158,13 +154,13 @@ export default function HomePage() {
             />
             <p className="mt-4 text-muted">
               Our name says where we come from:{" "}
-              <strong className="font-bold text-ink">Red</strong> +{" "}
-              <strong className="font-bold text-ink">BAL</strong>, the initials
+              <strong className="font-bold text-white">Red</strong> +{" "}
+              <strong className="font-bold text-white">BAL</strong>, the initials
               of {siteConfig.school}. After a long selection process, we came
               together to build the strongest team our school could field.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
-              <Button href="/team" variant="secondary">
+              <Button href="/team" variant="primary">
                 Meet the team
               </Button>
               <ArrowLink href="/journey">Read our story</ArrowLink>
@@ -181,12 +177,12 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Inside the car */}
-      <section className="surface-ink border-y-2 border-ink bg-ink py-16 text-paper sm:py-20 lg:py-24">
+      {/* Inside the car — red band */}
+      <section className="speed-texture border-y-2 border-ink bg-red py-16 text-white sm:py-20 lg:py-24">
         <Container>
           <SectionHeading
             eyebrow="Inside the car"
-            tone="dark"
+            tone="red"
             title="From CAD screen to finish line."
             lead="Every STEM Racing car goes on the same journey. In the Professional class, teams own the whole process — design, analysis, manufacturing, testing and race day."
           />
@@ -198,23 +194,23 @@ export default function HomePage() {
           </div>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <Button href="/car" variant="accent" size="lg">
+            <Button href="/car" variant="primary" size="lg">
               Explore the car
             </Button>
-            <p className="text-sm text-paper/75">
+            <p className="font-display text-xs font-bold italic uppercase tracking-wider text-white/85">
               Season {siteConfig.season} build in progress
             </p>
           </div>
         </Container>
       </section>
 
-      {/* Journey preview */}
-      <section className="speed-texture border-b-2 border-ink bg-sun py-16 sm:py-20 lg:py-24">
+      {/* Journey preview — yellow band */}
+      <section className="speed-texture surface-light border-b-2 border-ink bg-yellow py-16 text-ink sm:py-20 lg:py-24">
         <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <div className="reveal">
             <SectionHeading
               eyebrow="The road ahead"
-              tone="ink"
+              tone="light"
               title="From a school presentation to the grid."
               lead="RedBal was built from scratch in 2026. Here is how the journey to the 2027 season took shape."
             />
@@ -238,25 +234,24 @@ export default function HomePage() {
       </section>
 
       {/* Sponsorship CTA */}
-      <section className="py-16 sm:py-20 lg:py-24">
+      <section className="bg-ink py-16 sm:py-20 lg:py-24">
         <Container>
-          <div className="relative overflow-hidden rounded-[2rem] border-2 border-ink bg-grape p-8 text-white shadow-sticker-lg sm:p-10 lg:p-12">
-            <div aria-hidden="true" className="speed-texture absolute inset-0" />
+          <div className="racing-grid relative overflow-hidden rounded-xl border border-line bg-panel p-8 text-white sm:p-10 lg:p-12">
             <div
               aria-hidden="true"
-              className="absolute -bottom-20 -right-16 h-64 w-64 rounded-full border-2 border-ink bg-brand"
+              className="pointer-events-none absolute -bottom-12 -right-10 h-52 w-40 -skew-x-[18deg] bg-red"
             />
             <div
               aria-hidden="true"
-              className="absolute right-6 top-6 hidden h-14 w-14 rotate-12 rounded-2xl border-2 border-ink bg-sun sm:block"
+              className="pointer-events-none absolute -bottom-12 right-24 h-52 w-5 -skew-x-[18deg] bg-yellow"
             />
 
             <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
               <div>
-                <p className="text-eyebrow flex items-center gap-2.5 text-white">
+                <p className="text-eyebrow flex items-center gap-2.5 text-yellow">
                   <span
                     aria-hidden="true"
-                    className="inline-block h-1.5 w-6 rounded-full bg-sun"
+                    className="inline-block h-3.5 w-1.5 -skew-x-[18deg] bg-red"
                   />
                   Sponsorship
                 </p>
@@ -271,10 +266,10 @@ export default function HomePage() {
               </div>
 
               <div className="flex flex-col gap-3.5 sm:flex-row lg:flex-col lg:items-stretch">
-                <Button href={sponsorMail} variant="accent" size="lg">
+                <Button href={sponsorMail} variant="primary" size="lg">
                   Request the sponsor pack
                 </Button>
-                <Button href="/sponsors" variant="secondary" size="lg">
+                <Button href="/sponsors" variant="outline" size="lg">
                   Sponsorship details
                 </Button>
               </div>

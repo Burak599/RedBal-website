@@ -5,32 +5,35 @@ import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer className="surface-ink bg-ink text-paper">
+    <footer className="bg-ink text-white">
       <CheckerStrip />
       <div className="mx-auto w-full max-w-[1200px] px-5 py-12 sm:px-8 sm:py-16">
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1.1fr]">
           <div>
-            <Logo onDark />
-            <p className="mt-5 max-w-sm text-paper/80">
+            <Logo />
+            <p className="mt-5 max-w-sm leading-relaxed text-muted">
               Six students from {siteConfig.school} in {siteConfig.location},
               designing, engineering and racing a miniature Formula 1-style car
               in {siteConfig.competition}.
             </p>
-            <p className="mt-5 inline-flex items-center gap-2 rounded-full border-2 border-paper/25 px-4 py-1.5 font-display text-sm font-extrabold uppercase tracking-wide text-sun">
-              Season {siteConfig.season}
-              <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-sun" />
-              {siteConfig.className}
-            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <span className="rounded-md border border-yellow/40 px-3 py-1.5 font-display text-xs font-bold italic uppercase tracking-wider text-yellow">
+                Season {siteConfig.season}
+              </span>
+              <span className="rounded-md border border-red/50 px-3 py-1.5 font-display text-xs font-bold italic uppercase tracking-wider text-red-bright">
+                {siteConfig.className}
+              </span>
+            </div>
           </div>
 
           <nav aria-label="Footer">
-            <h2 className="text-eyebrow text-sun">Explore</h2>
+            <h2 className="text-eyebrow text-yellow">Explore</h2>
             <ul className="mt-4 space-y-2.5">
               {siteConfig.nav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-paper/85 underline-offset-4 transition-colors hover:text-sun hover:underline"
+                    className="text-white/85 underline-offset-4 transition-colors hover:text-yellow hover:underline"
                   >
                     {item.label}
                   </Link>
@@ -40,12 +43,12 @@ export function Footer() {
           </nav>
 
           <div>
-            <h2 className="text-eyebrow text-sun">Connect</h2>
+            <h2 className="text-eyebrow text-yellow">Connect</h2>
             <ul className="mt-4 space-y-3">
               <li>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="break-all text-paper/85 underline-offset-4 transition-colors hover:text-sun hover:underline"
+                  className="break-all text-white/85 underline-offset-4 transition-colors hover:text-yellow hover:underline"
                 >
                   {siteConfig.email}
                 </a>
@@ -55,12 +58,12 @@ export function Footer() {
                   href={siteConfig.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-paper/85 underline-offset-4 transition-colors hover:text-sun hover:underline"
+                  className="text-white/85 underline-offset-4 transition-colors hover:text-yellow hover:underline"
                 >
                   Instagram {siteConfig.instagramHandle}
                 </a>
               </li>
-              <li className="pt-1 text-sm text-paper/70">
+              <li className="pt-1 text-sm text-muted">
                 {siteConfig.school}
                 <br />
                 {siteConfig.location}
@@ -69,11 +72,13 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t-2 border-paper/15 pt-6 text-sm text-paper/70 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {siteConfig.founded} {siteConfig.name} · {siteConfig.school}
           </p>
-          <p>STEM Racing (formerly F1 in Schools) · Season {siteConfig.season}</p>
+          <p>
+            STEM Racing (formerly F1 in Schools) · Season {siteConfig.season}
+          </p>
         </div>
       </div>
     </footer>

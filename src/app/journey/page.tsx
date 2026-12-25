@@ -17,17 +17,36 @@ export const metadata: Metadata = {
 };
 
 const stemJourneyFacts = [
-  { value: "1999", label: "First launched as F1 in Schools", tone: "bg-sun text-ink" },
-  { value: "3–6", label: "Students on every team", tone: "bg-sky text-ink" },
-  { value: "CAD · CFD · CNC", label: "Tools students work with", tone: "bg-lime text-ink" },
-  { value: "3 levels", label: "Regional → National → World", tone: "bg-grape text-white" },
+  {
+    value: "1999",
+    label: "First launched as F1 in Schools",
+    tone: "border-yellow bg-yellow text-ink",
+    labelTone: "text-ink",
+  },
+  {
+    value: "3–6",
+    label: "Students on every team",
+    tone: "border-red bg-red text-yellow",
+    labelTone: "text-white",
+  },
+  {
+    value: "CAD · CFD · CNC",
+    label: "Tools students work with",
+    tone: "border-line bg-ink text-yellow",
+    labelTone: "text-muted",
+  },
+  {
+    value: "3 levels",
+    label: "Regional → National → World",
+    tone: "border-white bg-white text-ink",
+    labelTone: "text-ink",
+  },
 ];
 
 export default function JourneyPage() {
   return (
     <>
       <PageHeader
-        tone="grape"
         eyebrow="The journey"
         title="From first spark to the starting grid."
         lead={`${siteConfig.competition} (formerly ${siteConfig.competitionFormerly}) turns students into engineers, designers and project managers. This is how our own journey began — and where we are heading in ${siteConfig.season}.`}
@@ -41,7 +60,7 @@ export default function JourneyPage() {
       />
 
       {/* Story timeline */}
-      <section className="py-16 sm:py-20 lg:py-24">
+      <section className="bg-ink py-16 sm:py-20 lg:py-24">
         <Container className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           <div className="reveal">
             <SectionHeading
@@ -72,7 +91,7 @@ export default function JourneyPage() {
       </section>
 
       {/* What is STEM Racing */}
-      <section className="border-y-2 border-ink bg-paper py-16 sm:py-20 lg:py-24">
+      <section className="border-y border-line bg-panel py-16 sm:py-20 lg:py-24">
         <Container className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-14">
           <div className="reveal">
             <SectionHeading
@@ -101,7 +120,7 @@ export default function JourneyPage() {
                 href="https://www.stemracing.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-bold text-brand-strong underline decoration-2 underline-offset-4 hover:text-ink"
+                className="font-bold text-yellow underline decoration-2 underline-offset-4 hover:text-white"
               >
                 stemracing.com
               </a>
@@ -114,26 +133,28 @@ export default function JourneyPage() {
               <li
                 key={fact.label}
                 className={cn(
-                  "rounded-3xl border-2 border-ink p-5 shadow-sticker-sm",
+                  "rounded-xl border-2 p-5",
                   fact.tone,
                 )}
               >
-                <p className="font-display text-[clamp(1.6rem,2.6vw,2.25rem)] font-extrabold leading-none tracking-tight">
+                <p className="font-display text-[clamp(1.7rem,2.6vw,2.3rem)] font-black italic uppercase leading-none tracking-tight">
                   {fact.value}
                 </p>
-                <p className="text-eyebrow mt-3">{fact.label}</p>
+                <p className={cn("text-eyebrow mt-3", fact.labelTone)}>
+                  {fact.label}
+                </p>
               </li>
             ))}
           </ul>
         </Container>
       </section>
 
-      {/* Pathway */}
-      <section className="speed-texture border-b-2 border-ink bg-sun py-16 sm:py-20 lg:py-24">
+      {/* Pathway — yellow band */}
+      <section className="speed-texture surface-light border-b-2 border-ink bg-yellow py-16 text-ink sm:py-20 lg:py-24">
         <Container>
           <SectionHeading
             eyebrow="The pathway"
-            tone="ink"
+            tone="light"
             title="Three levels. One goal."
             lead="Secondary — Professional teams can compete at every level of STEM Racing. Each step raises the bar for the car, the portfolios and the presentation."
           />
@@ -142,12 +163,12 @@ export default function JourneyPage() {
             {pathwaySteps.map((step) => (
               <li
                 key={step.number}
-                className="flex h-full flex-col rounded-3xl border-2 border-ink bg-paper p-6 shadow-sticker-sm"
+                className="flex h-full flex-col rounded-xl border border-line bg-ink p-6"
               >
-                <span className="grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-sun font-display text-base font-extrabold">
+                <span className="font-display text-4xl font-black italic leading-none text-yellow">
                   {step.number}
                 </span>
-                <h3 className="text-h3 mt-5">{step.title}</h3>
+                <h3 className="text-h3 mt-4 text-white">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
                   {step.description}
                 </p>
@@ -162,39 +183,38 @@ export default function JourneyPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 sm:py-20">
+      <section className="bg-ink py-16 sm:py-20">
         <Container>
-          <div className="relative overflow-hidden rounded-[2rem] border-2 border-ink bg-grape p-8 text-white shadow-sticker-lg sm:p-10">
-            <div aria-hidden="true" className="speed-texture absolute inset-0" />
+          <div className="racing-grid relative overflow-hidden rounded-xl border border-line bg-panel p-8 text-white sm:p-10">
             <div
               aria-hidden="true"
-              className="absolute -bottom-20 -right-16 h-56 w-56 rounded-full border-2 border-ink bg-brand"
+              className="pointer-events-none absolute -bottom-12 -right-10 h-52 w-40 -skew-x-[18deg] bg-red"
             />
             <div className="relative flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <p className="text-eyebrow flex items-center gap-2.5 text-white">
+                <p className="text-eyebrow flex items-center gap-2.5 text-yellow">
                   <span
                     aria-hidden="true"
-                    className="inline-block h-1.5 w-6 rounded-full bg-sun"
+                    className="inline-block h-3.5 w-1.5 -skew-x-[18deg] bg-red"
                   />
                   Be part of it
                 </p>
                 <h2 className="text-h2 mt-4 text-white">
                   Join us on the road to {siteConfig.season}.
                 </h2>
-                <p className="text-lead mt-3 max-w-xl text-white">
+                <p className="text-lead mt-3 max-w-xl text-muted">
                   Sponsor the team, follow the build on Instagram or send us a
                   message.
                 </p>
               </div>
               <div className="flex shrink-0 flex-col gap-3.5 sm:flex-row lg:flex-col">
-                <Button href="/sponsors" variant="accent" size="lg">
+                <Button href="/sponsors" variant="primary" size="lg">
                   Sponsor RedBal
                 </Button>
                 <Button
                   href={siteConfig.instagramUrl}
                   external
-                  variant="secondary"
+                  variant="outline"
                   size="lg"
                 >
                   Follow on Instagram

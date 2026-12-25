@@ -1,4 +1,4 @@
-export type TimelineAccent = "sky" | "sun" | "lime" | "grape" | "brand";
+export type TimelineAccent = "yellow" | "red" | "white";
 
 export type TimelineEntry = {
   year: string;
@@ -17,21 +17,21 @@ export const timelineEntries: TimelineEntry[] = [
     title: "The spark",
     description:
       "We wanted to enter STEM Racing, but the competition was not yet available in Türkiye.",
-    accent: "sky",
+    accent: "red",
   },
   {
     year: "2026",
     title: "RedBal is born",
     description:
       "When we learned STEM Racing was launching in Türkiye, we invited its representatives to our school and hosted a presentation. After a long selection process, RedBal came together as a six-student team.",
-    accent: "sun",
+    accent: "yellow",
   },
   {
     year: "2027",
     title: "Season 2027",
     description:
       "RedBal takes on the Secondary — Professional class, where teams develop their own car from the first CAD sketch to race day.",
-    accent: "brand",
+    accent: "white",
   },
 ];
 

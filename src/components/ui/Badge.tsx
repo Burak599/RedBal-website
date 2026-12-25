@@ -1,28 +1,19 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-export type BadgeTone =
-  | "brand"
-  | "sun"
-  | "sky"
-  | "lime"
-  | "grape"
-  | "ink"
-  | "paper";
+export type BadgeTone = "yellow" | "red" | "outline" | "outlineDark" | "ink";
 
 const tones: Record<BadgeTone, string> = {
-  brand: "bg-brand text-white",
-  sun: "bg-sun text-ink",
-  sky: "bg-sky text-ink",
-  lime: "bg-lime text-ink",
-  grape: "bg-grape text-white",
-  ink: "bg-ink text-paper",
-  paper: "bg-paper text-ink",
+  yellow: "border-yellow bg-yellow text-ink",
+  red: "border-red bg-red text-white",
+  outline: "border-white/30 bg-white/5 text-white",
+  outlineDark: "border-ink bg-transparent text-ink",
+  ink: "border-ink bg-ink text-yellow",
 };
 
 export function Badge({
   children,
-  tone = "sun",
+  tone = "yellow",
   className,
 }: {
   children: ReactNode;
@@ -32,7 +23,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3 py-1.5 font-sans text-[0.7rem] font-bold uppercase leading-none tracking-[0.12em] shadow-[2px_2px_0_0_var(--color-ink)]",
+        "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 font-display text-[0.72rem] font-bold italic uppercase leading-none tracking-[0.08em]",
         tones[tone],
         className,
       )}

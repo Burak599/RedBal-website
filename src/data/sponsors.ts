@@ -15,25 +15,25 @@ export const sponsorSupportAreas: SponsorSupportArea[] = [
     title: "Materials & manufacturing",
     description:
       "Help cover the materials, components and machining behind the 2027 car.",
-    accent: "sun",
+    accent: "yellow",
   },
   {
     title: "Travel & events",
     description:
       "Support the team's journey to competitions and events through the season.",
-    accent: "sky",
+    accent: "red",
   },
   {
     title: "Tools & software",
     description:
       "Keep the design, analysis and build tools behind the project within reach.",
-    accent: "lime",
+    accent: "white",
   },
   {
     title: "Team identity",
     description:
       "Grow the team's kit, pit presence and brand as RedBal competes in the Professional class.",
-    accent: "grape",
+    accent: "yellow",
   },
 ];
 

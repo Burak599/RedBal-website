@@ -5,8 +5,10 @@ export const alt =
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+const checkerCells = Array.from({ length: 30 }, (_, index) => index);
+
 /**
- * Generated social share card (1200×630) built from the current palette tokens.
+ * Generated social share card (1200×630) in the black / yellow / red palette.
  * Swap it for a designed image in public/assets/og/ once the official logo is available.
  */
 export default function OpengraphImage() {
@@ -19,56 +21,80 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#FFF8EC",
-          padding: "64px 72px",
+          background: "#070708",
+          padding: "60px 68px 0 68px",
           position: "relative",
           fontFamily: "sans-serif",
         }}
       >
-        {/* Decorative colour blocks */}
+        {/* Colour blocks on the right */}
         <div
           style={{
             position: "absolute",
-            top: -110,
-            right: -80,
-            width: 360,
-            height: 360,
-            borderRadius: 360,
-            background: "#FFC531",
-            border: "8px solid #17121A",
+            top: 0,
+            right: 0,
+            width: 150,
+            height: 630,
+            background: "#E10600",
             display: "flex",
           }}
         />
         <div
           style={{
             position: "absolute",
-            bottom: 70,
-            right: 96,
-            width: 170,
-            height: 170,
-            borderRadius: 36,
-            background: "#7A4DFF",
-            border: "8px solid #17121A",
-            transform: "rotate(-10deg)",
+            top: 0,
+            right: 170,
+            width: 26,
+            height: 630,
+            background: "#FFD400",
+            display: "flex",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: -80,
+            bottom: 120,
+            width: 260,
+            height: 260,
+            borderRadius: 260,
+            background: "#E10600",
+            opacity: 0.35,
             display: "flex",
           }}
         />
 
-        {/* Top badge */}
+        {/* Top chips */}
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <div
             style={{
               display: "flex",
-              background: "#17121A",
-              color: "#FFC531",
-              padding: "14px 28px",
-              borderRadius: 999,
+              background: "#FFD400",
+              color: "#070708",
+              padding: "12px 22px",
+              borderRadius: 8,
               fontSize: 24,
               fontWeight: 800,
-              letterSpacing: 2,
+              letterSpacing: 1.5,
+              fontStyle: "italic",
             }}
           >
             STEM RACING · SEASON 2027
+          </div>
+          <div
+            style={{
+              display: "flex",
+              border: "2px solid #2B2B33",
+              color: "#FFFFFF",
+              padding: "10px 20px",
+              borderRadius: 8,
+              fontSize: 22,
+              fontWeight: 700,
+              letterSpacing: 1.5,
+              fontStyle: "italic",
+            }}
+          >
+            SECONDARY — PROFESSIONAL
           </div>
         </div>
 
@@ -77,68 +103,60 @@ export default function OpengraphImage() {
           <div
             style={{
               display: "flex",
-              fontSize: 132,
+              fontSize: 150,
               fontWeight: 900,
-              lineHeight: 1,
-              letterSpacing: -5,
-              color: "#17121A",
+              fontStyle: "italic",
+              lineHeight: 0.95,
+              letterSpacing: -3,
+              color: "#FFD400",
             }}
           >
-            RedBal
+            REDBAL
           </div>
           <div
             style={{
               display: "flex",
-              fontSize: 52,
+              fontSize: 46,
               fontWeight: 800,
-              color: "#E5232E",
-              marginTop: 14,
+              fontStyle: "italic",
+              color: "#FFFFFF",
+              marginTop: 10,
             }}
           >
-            Fast by design. Red by name.
+            FAST BY DESIGN. RED BY NAME.
           </div>
           <div
             style={{
               display: "flex",
-              fontSize: 30,
-              color: "#5B5260",
-              marginTop: 20,
+              fontSize: 27,
+              color: "#A8A8B5",
+              marginTop: 16,
             }}
           >
             Six students · Bornova Anadolu Lisesi · Izmir, Turkiye
           </div>
         </div>
 
-        {/* Bottom chips */}
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div
-            style={{
-              display: "flex",
-              background: "#E5232E",
-              color: "#FFFFFF",
-              padding: "14px 28px",
-              borderRadius: 999,
-              fontSize: 26,
-              fontWeight: 800,
-              border: "4px solid #17121A",
-            }}
-          >
-            Secondary — Professional
-          </div>
-          <div
-            style={{
-              display: "flex",
-              background: "#2BC4F3",
-              color: "#17121A",
-              padding: "14px 28px",
-              borderRadius: 999,
-              fontSize: 26,
-              fontWeight: 800,
-              border: "4px solid #17121A",
-            }}
-          >
-            2027 season
-          </div>
+        {/* Checker strip */}
+        <div
+          style={{
+            display: "flex",
+            marginLeft: -68,
+            marginRight: 180,
+            height: 22,
+          }}
+        >
+          {checkerCells.map((cell) => (
+            <div
+              key={cell}
+              style={{
+                display: "flex",
+                flex: 1,
+                height: 22,
+                background: cell % 2 === 0 ? "#FFD400" : "#2B2B33",
+              }}
+            />
+          ))}
         </div>
       </div>
     ),

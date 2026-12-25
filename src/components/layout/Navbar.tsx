@@ -45,7 +45,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-ink bg-cream/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-ink/95 backdrop-blur-sm">
       <div className="mx-auto flex h-18 w-full max-w-[1200px] items-center justify-between gap-3 px-5 sm:px-8">
         <Logo />
 
@@ -58,10 +58,10 @@ export function Navbar() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-3.5 py-2 text-[0.92rem] font-bold transition-colors duration-150",
+                  "rounded-md px-3 py-2 font-display text-sm font-bold italic uppercase tracking-wide transition-colors duration-150",
                   active
-                    ? "bg-ink text-paper"
-                    : "text-ink/80 hover:bg-ink hover:text-paper",
+                    ? "bg-yellow text-ink"
+                    : "text-white/80 hover:bg-panel hover:text-yellow",
                 )}
               >
                 {item.label}
@@ -87,14 +87,14 @@ export function Navbar() {
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
             aria-label={isOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-paper text-ink shadow-sticker-sm transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border-2 border-white/25 bg-transparent text-white transition-colors hover:border-yellow hover:text-yellow lg:hidden"
           >
             <svg
               viewBox="0 0 24 24"
               className="h-5 w-5"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2.6"
+              strokeWidth="2.8"
               strokeLinecap="round"
               aria-hidden="true"
             >
@@ -118,7 +118,7 @@ export function Navbar() {
       {isOpen ? (
         <div
           id="mobile-menu"
-          className="border-t-2 border-ink bg-cream lg:hidden"
+          className="border-t border-white/10 bg-ink lg:hidden"
         >
           <nav
             aria-label="Mobile"
@@ -133,14 +133,14 @@ export function Navbar() {
                   onClick={() => setOpen(false)}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex min-h-12 items-center justify-between rounded-2xl border-2 px-4 font-display text-xl font-bold transition-colors",
+                    "flex min-h-12 items-center justify-between rounded-md px-4 font-display text-2xl font-black italic uppercase transition-colors",
                     active
-                      ? "border-ink bg-ink text-paper"
-                      : "border-transparent text-ink hover:border-ink hover:bg-paper",
+                      ? "bg-yellow text-ink"
+                      : "text-white hover:bg-panel hover:text-yellow",
                   )}
                 >
                   {item.label}
-                  <span aria-hidden="true" className="text-base opacity-60">
+                  <span aria-hidden="true" className="text-base opacity-70">
                     →
                   </span>
                 </Link>
