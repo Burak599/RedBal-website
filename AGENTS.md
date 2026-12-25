@@ -8,7 +8,8 @@ Read this file before changing anything in the repository.
 - **What:** Official website for **RedBal**, a 6-student team from **Bornova Anadolu Lisesi, İzmir, Türkiye** competing in **STEM Racing** (formerly F1 in Schools) — the global STEM competition where students design, engineer, brand and race miniature Formula 1-style cars. RedBal competes in the **Secondary — Professional** class, season **2027**.
 - **Site:** Multi-page — Home, Team, The Car, Journey, Sponsors, Contact (contact via `mailto:`).
 - **Site language:** English only. Every shipped UI string, page title and metadata field must be English.
-- **Visual direction:** Colorful and lively — working concept _honeycomb at high speed_ (red + honey amber + bright accents, bold display type, playful sticker energy). Details in `docs/design-system.md`. The meaning of "Bal" is unconfirmed — do **not** put "honey"/"BAL" wordplay in shipped copy.
+- **Contact:** `rebalracing@gmail.com` (`mailto:`) · Instagram [@bal_bbmyt](https://www.instagram.com/bal_bbmyt).
+- **Visual direction:** Colorful and lively — _pit-lane energy_ (race red + warm cream + sunny amber, cyan, lime and grape accents, bold display type, sticker shapes, speed stripes, checker strips). No honey/bee motifs: **"Bal" = BAL, the initials of Bornova Anadolu Lisesi.** Details in `docs/design-system.md`; final brand colors wait for the official logo file.
 - **Stack:** Next.js 16 (App Router, React 19, Server Components first), TypeScript (strict), Tailwind CSS v4, ESLint. Node.js 20.9+.
 - **Deploy:** Vercel, production branch `main`.
 - **Repo:** https://github.com/Burak599/RedBal-website

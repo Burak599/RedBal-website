@@ -105,7 +105,9 @@ Any expansion goes through the team first and gets reflected in this brief.
 ## 8. Constraints & open questions
 
 - **Content gaps:** member names/roles, contact email, social links, logo file, photos, car details, milestones/results and sponsor information are still pending — tracked in `docs/content.md` §2.
-- **Ready assets:** the team has a logo and social media accounts; files/links still need to be sent. No photos, car renders or sponsor logos yet.
-- **Brand assets:** palette in `docs/design-system.md` is a starting point. If the official logo has defined colors/fonts, those take priority. The meaning of "Bal" in the team name is **unconfirmed** — do not print a name-story or honey puns until confirmed (`docs/content.md` §1).
+- **Ready assets:** Instagram link and contact email are confirmed. Logo file, team/car photos, car renders and sponsor logos still need to be placed in `public/assets/` (see the guide there).
+- **Brand assets:** palette in `docs/design-system.md` is a working palette; official logo colors/fonts take priority when the logo arrives. "Bal" in RedBal = **BAL (Bornova Anadolu Lisesi)** — no honey/bee wordplay.
+- **Sponsors:** sponsorship packages are ready but details have not been shared yet.
+- **Story:** the English draft in `docs/content.md` §1.1 is live on the site and awaits final team sign-off.
 - **Competition facts:** must be re-checked against `stemracing.com` before launch — rules, classes and event details change per season.
 - **Legal/privacy:** competition rules and personal privacy may restrict what can be published about minors (full names, photos, ages). Default to what the team confirms in `docs/content.md` §2.6.
