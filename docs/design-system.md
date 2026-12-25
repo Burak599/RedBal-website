@@ -5,7 +5,9 @@
 
 ## 1. Creative direction — "Honeycomb at high speed"
 
-**RedBal** = _Red_ + _Bal_ (Turkish for honey). The identity leans into that wordplay: the boldness of race red combined with the warmth and playfulness of honey and honeycomb. The team is colorful and lively, so the site should feel like a **race-day festival** — energetic, bright, friendly and full of motion — while still reading as a serious, detail-oriented engineering team.
+**RedBal** pairs a bold race-red identity with bright, playful colors. The working concept is **"Honeycomb at high speed"**: the punch of race red combined with warm honey amber and honeycomb geometry. The team is colorful and lively, so the site should feel like a **race-day festival** — energetic, bright, friendly and full of motion — while still reading as a serious, detail-oriented engineering team.
+
+> **Name-story caveat:** `Bal` may reference the school initials **BAL** (Bornova Anadolu Lisesi) rather than "honey" (Turkish _bal_) — this is **unconfirmed**. The honeycomb/amber theme is a visual direction only. Do **not** ship explicit "honey"/"bee" puns or a name-story line until the team confirms. Once the official logo (file pending) is supplied, its colors and shapes take priority; swap the palette/motifs if needed while keeping the system structure.
 
 **Design principles**
 
@@ -68,7 +70,7 @@
 
 **Do not use for normal text:** `red-600` on `cream` (4.31), `red-600` on `paper` (4.48), `ink` on `red-600` (4.05), `white` on `sky-400` (2.04), `white` on `honey-500` (2.07), `grape-500` on `ink` (3.81), `red-400` on `cream` (2.62) — large display text/graphics only. Re-check any new pair before shipping.
 
-If the team supplies an official logo with different colors, keep the system's structure and swap the tokens.
+The team has an official logo (file pending). When it arrives, match the tokens and motifs to its colors and shapes — keep the system structure, swap the values. If no logo colors are defined, the palette in §2 stands.
 
 ## 3. Typography
 

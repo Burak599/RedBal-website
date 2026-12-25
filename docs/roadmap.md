@@ -20,14 +20,25 @@
 
 ## Phase 1 — Content intake (in progress)
 
-- [ ] Team answers §2 of `docs/content.md` (profile, category/class, members, contact)
-- [ ] Confirm sitemap and page scope from `docs/brief.md`
-- [ ] Collect brand assets: logo, colors (if official), team & car photos (with permissions)
-- [ ] Collect car/engineering facts, timeline entries and any awards
-- [ ] Sponsor info & contact channels
-- [ ] Fill `docs/content.md` "Verified facts" and remove answered items from "Unknown"
+**Confirmed (2026-12-25 follow-up):**
 
-> **Exit criteria:** every fact needed for Home is verified in `docs/content.md`; no open decisions block design.
+- [x] Category / class: **Secondary — Professional**; season: **2027**
+- [x] Location / school: **İzmir, Türkiye — Bornova Anadolu Lisesi**; team size: **6 students**
+- [x] Sitemap confirmed: multi-page — Home, Team, The Car, Journey, Sponsors, Contact
+- [x] Contact channel confirmed: email (`mailto:`)
+- [x] Team has a logo and social media accounts (files/links pending)
+- [x] Verified facts recorded in `docs/content.md` §1
+
+**Still needed from the team** (see `docs/content.md` §2 for the full checklist):
+
+- [ ] Logo files (SVG/PNG) and official brand colors/fonts, if defined
+- [ ] Social media links + public contact email address
+- [ ] Names/display names and roles for the 6 members (plus optional bios, mentor, team story, founding year)
+- [ ] Car / engineering facts, season 2027 milestones, results only if confirmed
+- [ ] Photos / renders (with permissions); sponsor info or confirmation that there are none yet
+- [ ] Confirm the "Bal" name story and what member info/photos may be public
+
+> **Exit criteria:** every fact needed for Home is verified in `docs/content.md`; logo/email/socials received or explicitly deferred so no `TODO(content)` reaches production.
 
 ## Phase 2 — Design system implementation
 
@@ -92,3 +103,8 @@
 | 2026-12-25 | Visual direction: colorful and lively → "Honeycomb at high speed" concept | Team kickoff answers + design doc |
 | 2026-12-25 | Hosting: Vercel; remote: `github.com/Burak599/RedBal-website` | Team kickoff answers |
 | 2026-12-25 | Next.js 16.5.3 / React 19.3.1 / Tailwind CSS 4.3.3 scaffolded via `create-next-app` (empty, src-dir, App Router, ESLint) | Preparation |
+| 2026-12-25 | Team profile: Secondary — Professional · season 2027 · İzmir, Türkiye · Bornova Anadolu Lisesi · 6 students | Team follow-up answers |
+| 2026-12-25 | Site structure: multi-page (Home, Team, The Car, Journey, Sponsors, Contact); contact via email `mailto:` | Team follow-up answers |
+| 2026-12-25 | Assets: team logo + social accounts exist (pending files/links); no photos, renders or sponsor logos yet | Team follow-up answers |
+| 2026-12-25 | "Bal" meaning unconfirmed (school initials BAL vs Turkish _bal_/honey) → honeycomb treated as visual theme only; no name-story/honey puns in shipped copy until confirmed | Risk note |
+| 2026-12-25 | `typecheck` script = `next typegen && tsc --noEmit` so route types exist on a fresh checkout/CI | CI verification |
