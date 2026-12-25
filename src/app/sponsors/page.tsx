@@ -255,7 +255,7 @@ export default function SponsorsPage() {
                   {faq.question}
                   <span
                     aria-hidden="true"
-                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-ink bg-sun text-lg font-extrabold leading-none transition-transform group-open:rotate-45"
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-ink bg-sun text-lg font-extrabold leading-none transition-transform [[open]_&]:rotate-45"
                   >
                     +
                   </span>

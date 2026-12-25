@@ -39,7 +39,7 @@ export default function TeamPage() {
         title={
           <>
             Six students. One team.{" "}
-            <span className="text-white [text-shadow:3px_3px_0_var(--color-ink)]">
+            <span className="inline-block -rotate-1 rounded-2xl border-2 border-paper/20 bg-ink px-3 py-1 text-paper">
               RedBal.
             </span>
           </>

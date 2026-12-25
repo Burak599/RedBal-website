@@ -29,12 +29,15 @@ type NativeButtonProps = BaseProps & {
 export type ButtonProps = LinkProps | NativeButtonProps;
 
 const base =
-  "inline-flex select-none items-center justify-center gap-2 rounded-full border-2 border-ink font-sans font-bold leading-none transition-[transform,box-shadow,background-color,color] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-sticker active:translate-x-0.5 active:translate-y-0.5 active:shadow-none";
+  "inline-flex select-none items-center justify-center gap-2 rounded-full border-2 font-sans font-bold leading-none transition-[transform,box-shadow,background-color,color] duration-150 ease-out hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-brand text-white shadow-sticker-sm hover:bg-brand-strong",
-  secondary: "bg-paper text-ink shadow-sticker-sm hover:bg-sun",
-  accent: "bg-sun text-ink shadow-sticker-sm hover:bg-sun-deep",
+  primary:
+    "border-ink bg-brand text-white shadow-sticker-sm hover:bg-brand-strong hover:shadow-sticker",
+  secondary:
+    "border-ink bg-paper text-ink shadow-sticker-sm hover:bg-sun hover:shadow-sticker",
+  accent:
+    "border-ink bg-sun text-ink shadow-sticker-sm hover:bg-sun-deep hover:shadow-sticker",
   ghost:
     "border-transparent bg-transparent text-ink hover:bg-ink hover:text-paper",
 };

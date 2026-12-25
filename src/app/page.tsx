@@ -202,7 +202,7 @@ export default function HomePage() {
               Explore the car
             </Button>
             <p className="text-sm text-paper/75">
-              Season {siteConfig.season} build · full car profile on the way
+              Season {siteConfig.season} build in progress
             </p>
           </div>
         </Container>

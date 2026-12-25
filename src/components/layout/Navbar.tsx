@@ -15,10 +15,14 @@ function isActivePath(pathname: string, href: string): boolean {
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [openedOnPath, setOpenedOnPath] = useState(pathname);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
+  // Menu closes automatically when navigation changes the pathname.
+  const isOpen = open && openedOnPath === pathname;
+
   useEffect(() => {
-    if (!open) return;
+    if (!isOpen) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -29,7 +33,16 @@ export function Navbar() {
 
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open]);
+  }, [isOpen]);
+
+  const toggleMenu = () => {
+    if (isOpen) {
+      setOpen(false);
+    } else {
+      setOpenedOnPath(pathname);
+      setOpen(true);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b-2 border-ink bg-cream/95 backdrop-blur-sm">
@@ -70,10 +83,10 @@ export function Navbar() {
           <button
             ref={menuButtonRef}
             type="button"
-            onClick={() => setOpen((value) => !value)}
-            aria-expanded={open}
+            onClick={toggleMenu}
+            aria-expanded={isOpen}
             aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
             className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-paper text-ink shadow-sticker-sm transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none lg:hidden"
           >
             <svg
@@ -85,7 +98,7 @@ export function Navbar() {
               strokeLinecap="round"
               aria-hidden="true"
             >
-              {open ? (
+              {isOpen ? (
                 <>
                   <path d="M6 6l12 12" />
                   <path d="M18 6L6 18" />
@@ -102,7 +115,7 @@ export function Navbar() {
         </div>
       </div>
 
-      {open ? (
+      {isOpen ? (
         <div
           id="mobile-menu"
           className="border-t-2 border-ink bg-cream lg:hidden"
