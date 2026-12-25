@@ -35,6 +35,28 @@ export const timelineEntries: TimelineEntry[] = [
   },
 ];
 
+/** STEM Racing competition pathway (Secondary — Professional teams can compete at every level). */
+export const pathwaySteps: { number: string; title: string; description: string }[] = [
+  {
+    number: "01",
+    title: "Regional Finals",
+    description:
+      "Teams bring their car, portfolios and presentation in front of judges, aiming to progress to the next stage.",
+  },
+  {
+    number: "02",
+    title: "National Finals",
+    description:
+      "The best regional teams step up to the national stage, where every detail of the project is put to the test.",
+  },
+  {
+    number: "03",
+    title: "World Finals",
+    description:
+      "The Aramco STEM Racing World Finals brings together the strongest teams from around the world.",
+  },
+];
+
 /** Verified team facts shown on the Journey page. */
 export const journeyFacts: { label: string; value: string }[] = [
   { label: "Founded", value: "2026" },
